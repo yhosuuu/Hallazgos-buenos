@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hallazgos Buenos — Los mejores productos que encontramos cada semana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #F5F3EE;
+    --bg-card: #FFFFFF;
+    --ink: #24261F;
+    --ink-soft: #5B5D52;
+    --clay: #B5591F;
+    --clay-dark: #7A3B12;
+    --clay-pale: #F4E1D2;
+    --teal: #2A5F58;
+    --teal-pale: #DCEAE7;
+    --border: rgba(36,38,31,0.14);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    line-height:1.6;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    color:var(--ink);
+    margin:0 0 0.5em;
+  }
+  a{color:inherit;}
+  .wrap{max-width:960px; margin:0 auto; padding:0 24px;}
+
+  header{background:var(--ink); color:#F5F3EE; padding:18px 0;}
+  header .wrap{display:flex; align-items:center; justify-content:space-between;}
+  .logo{font-family:'Fraunces', serif; font-size:22px; font-weight:600;}
+  .logo span{color:var(--clay);}
+  nav a{color:#D9D8CD; text-decoration:none; font-size:14px; margin-left:22px;}
+
+  .hero{padding:60px 0 44px; text-align:center; background:linear-gradient(180deg, #ECE7DC 0%, var(--bg) 100%);}
+  .eyebrow{
+    display:inline-block; font-size:13px; letter-spacing:0.04em;
+    color:var(--clay-dark); background:var(--clay-pale);
+    padding:6px 14px; border-radius:20px; margin-bottom:18px;
+  }
+  .hero h1{font-size:38px; max-width:660px; margin:0 auto; line-height:1.15;}
+  .hero p.lead{max-width:520px; margin:16px auto 0; color:var(--ink-soft); font-size:17px;}
+  .cta-row{margin-top:26px; display:flex; gap:14px; justify-content:center; flex-wrap:wrap;}
+  .btn{display:inline-block; padding:13px 26px; border-radius:8px; font-weight:600; font-size:15px; text-decoration:none; transition:transform .15s ease;}
+  .btn:hover{transform:translateY(-1px);}
+  .btn-primary{background:var(--clay); color:#FFF3EA;}
+  .btn-secondary{background:transparent; color:var(--ink); border:1.5px solid var(--ink);}
+
+  .ad-slot{max-width:960px; margin:0 auto; padding:0 24px;}
+  .ad-inner{
+    border:1.5px dashed var(--border); border-radius:10px; padding:22px;
+    text-align:center; color:var(--ink-soft); font-size:13px;
+    background:rgba(255,255,255,0.5); margin:36px 0;
+  }
+  .ad-inner b{color:var(--teal);}
+
+  .section{padding:16px 0 44px;}
+  .section-head{text-align:center; max-width:580px; margin:0 auto 34px;}
+  .section-head h2{font-size:27px;}
+  .section-head p{color:var(--ink-soft); font-size:15px;}
+
+  .grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:20px;}
+  @media (max-width:760px){ .grid{grid-template-columns:1fr;} }
+  .card{
+    background:var(--bg-card); border:1px solid var(--border); border-radius:14px;
+    padding:22px; display:flex; flex-direction:column;
+  }
+  .tag{
+    display:inline-block; font-size:12px; font-weight:500;
+    color:var(--teal); background:var(--teal-pale);
+    padding:3px 10px; border-radius:20px; margin-bottom:12px; width:fit-content;
+  }
+  .card h3{font-size:18px; margin-bottom:6px;}
+  .price-row{display:flex; align-items:baseline; gap:8px; margin-bottom:10px;}
+  .price-now{font-size:18px; font-weight:600; color:var(--clay-dark);}
+  .price-old{font-size:14px; color:var(--ink-soft); text-decoration:line-through;}
+  .card p{font-size:14px; color:var(--ink-soft); flex:1;}
+  .card .btn{margin-top:16px; text-align:center; font-size:14px; padding:11px 18px;}
+
+  .article{background:var(--bg-card); border-radius:16px; border:1px solid var(--border); padding:36px;}
+  .article h3{font-size:20px; margin-top:26px;}
+  .article h3:first-child{margin-top:0;}
+  .article p{font-size:15px;}
+  .inline-cta{background:var(--teal-pale); border-radius:10px; padding:18px 20px; margin:20px 0; font-size:14px;}
+  .inline-cta a{color:var(--teal); font-weight:600; text-decoration:underline;}
+
+  details{border-bottom:1px solid var(--border); padding:16px 0;}
+  summary{font-family:'Fraunces', serif; font-size:16px; font-weight:500; cursor:pointer;}
+  details p{font-size:14px; color:var(--ink-soft); margin-top:10px;}
+
+  .disclosure{font-size:12.5px; color:var(--ink-soft); background:var(--teal-pale); border-radius:10px; padding:16px 20px; margin-top:40px;}
+
+  footer{background:var(--ink); color:#C7C6BB; padding:28px 0; font-size:13px; text-align:center; margin-top:40px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="logo">Hallazgos <span>Buenos</span></div>
+    <nav>
+      <a href="#top-picks">Ofertas</a>
+      <a href="#guia">Guía de compra</a>
+      <a href="#faq">Preguntas</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <span class="eyebrow">Actualizado esta semana</span>
+    <h1>Los productos que realmente valen la pena, sin perder tiempo buscando</h1>
+    <p class="lead">Cada semana probamos y comparamos hallazgos de tecnología, hogar y cuidado personal para ahorrarte la búsqueda — solo lo que de verdad funciona.</p>
+    <div class="cta-row">
+      <a href="#top-picks" class="btn btn-primary">Ver hallazgos →</a>
+      <a href="#guia" class="btn btn-secondary">Cómo elegimos</a>
+    </div>
+  </div>
+</section>
+
+<div class="ad-slot">
+  <div class="ad-inner">
+    <b>Espacio de anuncio — Google AdSense</b><br>
+    Reemplaza este bloque con tu código &lt;script&gt; de AdSense (unidad "display responsivo") una vez aprobada tu cuenta.
+  </div>
+</div>
+
+<section class="section" id="top-picks">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Hallazgos de esta semana</h2>
+      <p>Una mezcla de tecnología, hogar, cuidado personal y mascotas — algo para cada quien.</p>
+    </div>
+    <div class="grid">
+
+      <div class="card">
+        <span class="tag">Tecnología</span>
+        <h3>Reloj inteligente con monitor de salud completo</h3>
+        <div class="price-row">
+          <span class="price-now">★ 4.7</span>
+          <span class="price-old">2.000+ vendidos</span>
+        </div>
+        <p>Mide ritmo cardíaco, oxígeno en sangre, presión arterial y llamadas por Bluetooth — ideal para quien quiere monitorear su salud día a día sin gastar en un smartwatch de marca. Es nuestra opción #1 por su alto volumen de ventas y buena calificación.</p>
+        <a href="https://s.click.aliexpress.com/e/_c3hGPBon" class="btn btn-primary">Ver oferta →</a>
+      </div>
+
+      <div class="card">
+        <span class="tag">Hogar</span>
+        <h3>Robot limpiador de ventanas ABIR WD8</h3>
+        <div class="price-row">
+          <span class="price-now">-72% dto.</span>
+        </div>
+        <p>Limpia vidrios y superficies verticales solo, con doble rociado de agua, sensor láser para evitar caídas y control desde el celular. Perfecto para quien no quiere arriesgarse limpiando ventanas altas a mano.</p>
+        <a href="https://s.click.aliexpress.com/e/_c4aaq7OT" class="btn btn-primary">Ver oferta →</a>
+      </div>
+
+      <div class="card">
+        <span class="tag">Hogar</span>
+        <h3>Organizador colgante para fregadero de cocina</h3>
+        <div class="price-row">
+          <span class="price-now">★ 4.4</span>
+          <span class="price-old">5.000+ vendidos</span>
+        </div>
+        <p>Estante ajustable que se cuelga del grifo para tener esponja y jabón a mano sin ocupar espacio en la mesada. Un básico de organización barato y muy pedido para cocina o baño.</p>
+        <a href="https://s.click.aliexpress.com/e/_c3qCMnBH" class="btn btn-primary">Ver oferta →</a>
+      </div>
+
+      <div class="card">
+        <span class="tag">Hogar</span>
+        <h3>Tira de luces LED regulables con certificación UL</h3>
+        <div class="price-row">
+          <span class="price-now">-60% dto.</span>
+        </div>
+        <p>Cinta LED de alta densidad (320-480 LEDs/m), regulable en temperatura de color (3000-6500K) y compatible con 12V/24V. Ideal para iluminación decorativa de cocina, cuarto o escritorio. Muy alto volumen de ventas y excelente calificación.</p>
+        <a href="https://s.click.aliexpress.com/e/_c4BQ3DGP" class="btn btn-primary">Ver oferta →</a>
+      </div>
+
+      <div class="card">
+        <span class="tag">Hogar</span>
+        <h3>Escurridor de platos de madera para cocina</h3>
+        <div class="price-row">
+          <span class="price-now">-46% dto.</span>
+        </div>
+        <p>Estante de madera con espacio para platos, tazas y tapas de ollas, pensado para organizar y secar la vajilla sin ocupar mucho espacio en la mesada. Un básico de cocina con buena calificación.</p>
+        <a href="https://s.click.aliexpress.com/e/_c4PA4CTD" class="btn btn-primary">Ver oferta →</a>
+      </div>
+
+      <div class="card">
+        <span class="tag">Cuidado personal</span>
+        <h3>Masajeador facial vibratorio con rodillo de oro 24k</h3>
+        <div class="price-row">
+          <span class="price-now">-20% dto.</span>
+        </div>
+        <p>Herramienta de belleza tipo "T" que combina vibración y forma ergonómica para masaje facial y reafirmación de la piel. Incluye bolsa de transporte — un básico económico dentro de la rutina de skincare.</p>
+        <a href="https://s.click.aliexpress.com/e/_c4bmpaU7" class="btn btn-primary">Ver oferta →</a>
+      </div>
+
+      <div class="card">
+        <span class="tag">Cuidado personal</span>
+        <h3>Pulverizador facial USB recargable</h3>
+        <div class="price-row">
+          <span class="price-now">★ 4.2</span>
+          <span class="price-old">3.000+ vendidos</span>
+        </div>
+        <p>Nebulizador portátil de niebla fina para hidratar la piel del rostro en cualquier momento del día, recargable por USB. Fácil de usar y de llevar, ideal como complemento de rutina de skincare.</p>
+        <a href="https://s.click.aliexpress.com/e/_c30DUkFv" class="btn btn-primary">Ver oferta →</a>
+      </div>
+
+      <div class="card">
+        <span class="tag">Cuidado personal</span>
+        <h3>Calcetines hidratantes de silicona para pies</h3>
+        <div class="price-row">
+          <span class="price-now">★ 4.6</span>
+          <span class="price-old">1.000+ vendidos</span>
+        </div>
+        <p>Medias de gel reutilizables que hidratan y suavizan la piel de los pies, ideales contra grietas y talones resecos. Un producto económico de spa casero con buena calificación.</p>
+        <a href="https://s.click.aliexpress.com/e/_c4nNNIJp" class="btn btn-primary">Ver oferta →</a>
+      </div>
+
+      <div class="card">
+        <span class="tag">Mascotas</span>
+        <h3>Juguete interactivo de peluche para perros</h3>
+        <div class="price-row">
+          <span class="price-now">★ 4.5</span>
+          <span class="price-old">5.000+ vendidos</span>
+        </div>
+        <p>Juguete de peluche resistente para masticar, con diseño divertido pensado para entretener y desgastar la energía de perros de cualquier tamaño. Un regalo económico y muy pedido para dueños de mascotas.</p>
+        <a href="https://s.click.aliexpress.com/e/_c3VzORoX" class="btn btn-primary">Ver oferta →</a>
+      </div>
+
+      <div class="card">
+        <span class="tag">Mascotas</span>
+        <h3>Zapatos antideslizantes para perros</h3>
+        <div class="price-row">
+          <span class="price-now">★ 4.6</span>
+          <span class="price-old">3.000+ vendidos</span>
+        </div>
+        <p>Botines con suela antideslizante y forro grueso de felpa, ideales para proteger las patas del frío o de superficies resbalosas en paseos y caminatas. Transpirables y fáciles de poner.</p>
+        <a href="https://s.click.aliexpress.com/e/_c3aVbnt1" class="btn btn-primary">Ver oferta →</a>
+      </div>
+
+      <div class="card">
+        <span class="tag">Mascotas</span>
+        <h3>Collar de cuero personalizado con grabado</h3>
+        <div class="price-row">
+          <span class="price-now">★ 4.8</span>
+          <span class="price-old">3.000+ vendidos</span>
+        </div>
+        <p>Collar de cuero PU con placa de identificación grabada gratis, disponible para perros pequeños, medianos y grandes. Un regalo personal y práctico que casi siempre convierte bien por lo económico que resulta.</p>
+        <a href="https://s.click.aliexpress.com/e/_c4SYktfz" class="btn btn-primary">Ver oferta →</a>
+      </div>
+
+      <div class="card">
+        <span class="tag">Mascotas</span>
+        <h3>Collar de nailon resistente para perros</h3>
+        <div class="price-row">
+          <span class="price-now">★ 4.6</span>
+          <span class="price-old">5.000+ vendidos</span>
+        </div>
+        <p>Collar sólido de nailon disponible en varios colores y tamaños, apto para razas pequeñas, medianas y grandes. Opción económica y duradera para el día a día, con muy alto volumen de ventas.</p>
+        <a href="https://s.click.aliexpress.com/e/_c4WM0OOX" class="btn btn-primary">Ver oferta →</a>
+      </div>
+
+      <div class="card">
+        <span class="tag">Mascotas</span>
+        <h3>Cepillo de aseo con champú para perros y gatos</h3>
+        <div class="price-row">
+          <span class="price-now">-41% dto.</span>
+        </div>
+        <p>Cepillo con dispensador de champú y cerdas de silicona suave, ideal para el baño y masaje de mascotas de pelo corto. Facilita el aseo en casa sin necesidad de llevar al peluquero cada vez.</p>
+        <a href="https://s.click.aliexpress.com/e/_c3tW9u8b" class="btn btn-primary">Ver oferta →</a>
+      </div>
+
+      <div class="card">
+        <span class="tag">Mascotas</span>
+        <h3>Rodillo quitapelusas para ropa con pelo de mascota</h3>
+        <div class="price-row">
+          <span class="price-now">★ 4.2</span>
+          <span class="price-old">2.000+ vendidos</span>
+        </div>
+        <p>Herramienta reutilizable para retirar pelos de mascota de la ropa, sofás y muebles sin necesidad de cinta adhesiva. Un complemento práctico para cualquier hogar con perro o gato.</p>
+        <a href="https://s.click.aliexpress.com/e/_c4TLwsG7" class="btn btn-primary">Ver oferta →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="section" id="guia">
+  <div class="wrap">
+    <div class="article">
+      <h3>Cómo elegimos qué mostrar aquí</h3>
+      <p>Aquí va tu contenido real: explica en tus propias palabras qué criterios usas para elegir productos (calificación, número de pedidos, reseñas de compradores, relación precio-calidad). Este texto es el que Google indexa, así que vale la pena escribirlo con cuidado y honestidad.</p>
+
+      <div class="inline-cta">
+        Si buscas algo práctico para empezar hoy, <a href="#">este es nuestro favorito de la semana</a>.
+      </div>
+
+      <h3>Qué revisar antes de comprar en AliExpress</h3>
+      <p>Calificación del vendedor, tiempo estimado de envío, política de devolución y fotos reales de compradores. Desarrolla cada punto con 2-3 frases para darle sustancia al artículo.</p>
+
+      <h3>Nuestra recomendación final</h3>
+      <p>Cierra con un resumen honesto y dirige al lector hacia tu hallazgo principal.</p>
+    </div>
+  </div>
+</section>
+
+<div class="ad-slot">
+  <div class="ad-inner">
+    <b>Espacio de anuncio — Google AdSense</b><br>
+    Segunda unidad de anuncio, ideal a mitad de página para no interrumpir la lectura inicial.
+  </div>
+</div>
+
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Preguntas frecuentes</h2>
+    </div>
+
+    <details open>
+      <summary>¿Cuánto tarda en llegar el envío?</summary>
+      <p>Explica aquí los tiempos típicos de envío desde AliExpress a la región de tus lectores, y qué opciones de envío más rápido existen.</p>
+    </details>
+    <details>
+      <summary>¿Es seguro comprar en AliExpress?</summary>
+      <p>Responde con honestidad sobre protección al comprador, reembolsos y cómo identificar vendedores confiables.</p>
+    </details>
+    <details>
+      <summary>¿Los precios que muestran son exactos?</summary>
+      <p>Aclara que los precios pueden variar por promociones y tipo de cambio, y que el enlace lleva siempre al precio actualizado.</p>
+    </details>
+
+    <div class="disclosure">
+      <b>Aviso de transparencia:</b> Esta página contiene enlaces de afiliado de AliExpress. Si compras a través de ellos, podemos recibir una comisión sin costo adicional para ti. Solo mostramos productos que consideramos de valor real para nuestros lectores.
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Hallazgos Buenos — Reseñas y recomendaciones independientes.
+  </div>
+</footer>
+
+</body>
+</html>
